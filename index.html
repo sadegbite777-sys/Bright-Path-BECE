@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#173f35">
+	<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f8f2">
+	<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#173f35">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<meta name="apple-mobile-web-app-title" content="Brigt Way">
+	<title>Brigt Way | BECE Practice Desk</title>
+	<link rel="manifest" href="manifest.webmanifest">
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="icon-192.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="style.css">
+	<script src="script.js" defer></script>
+</head>
+<body>
+	<div class="app-shell">
+		<aside class="sidebar" aria-label="Subject navigation">
+			<a class="brand" href="#home" aria-label="David Bright Path BECE Practice Desk home">
+				<span class="brand-mark">b.</span>
+				<span class="brand-name">David <span>Bright Path</span></span>
+			</a>
+
+			<div class="sidebar-label">YOUR LEARNING</div>
+			<button class="nav-link active" id="home-link" type="button">
+				<span class="nav-icon home-icon" aria-hidden="true">⌂</span>
+				<span>Practice desk</span>
+			</button>
+
+			<div class="subject-heading">
+				<span class="sidebar-label">SUBJECTS</span>
+				<span class="subject-count" id="subject-count">11</span>
+			</div>
+			<nav class="subject-list" id="subject-list" aria-label="Choose a subject"></nav>
+
+			<div class="sidebar-bottom">
+				<div class="study-note-mark" aria-hidden="true">✳</div>
+				<p class="study-note-title">Little by little.</p>
+				<p class="study-note-copy">A steady practice today makes exam day feel easier.</p>
+				<div class="note-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+			</div>
+			<div class="sidebar-foot">MADE FOR JSS LEARNERS <span>·</span> NIGERIA</div>
+		</aside>
+
+		<main class="main-content" id="home">
+			<header class="topbar">
+				<div class="breadcrumb"><span>JSS 3</span><span class="crumb-slash">/</span><span id="breadcrumb-subject">All subjects</span></div>
+				<div class="topbar-right">
+					<span class="powered-by">POWERED BY DATEL</span>
+					<span class="online-dot" aria-hidden="true"></span>
+					<span class="topbar-note">Your practice space</span>
+					<button class="install-button" id="install-button" type="button" hidden>Install app</button>
+					<div class="avatar" aria-label="Student">S</div>
+				</div>
+			</header>
+			<p class="app-notice" id="app-notice" role="status" hidden></p>
+
+			<section class="welcome-row" aria-labelledby="page-title">
+				<div>
+					<p class="eyebrow"><span class="eyebrow-line"></span> YOUR BECE REVISION</p>
+					<h1 id="page-title">Make today <span>count.</span></h1>
+					<p class="welcome-copy">Learn a topic, study a worked example, then try the questions yourself.</p>
+				</div>
+				<div class="date-stamp"><span class="date-icon" aria-hidden="true">▦</span><span><b>JSS 3</b><small>BECE practice</small></span></div>
+			</section>
+
+			<section class="overview" aria-label="Practice overview">
+				<div class="overview-item">
+					<span class="overview-icon icon-green" aria-hidden="true">↗</span>
+					<div><span class="overview-label">QUESTIONS ANSWERED</span><strong id="answered-total">0</strong><small>Keep your momentum</small></div>
+				</div>
+				<div class="overview-divider" aria-hidden="true"></div>
+				<div class="overview-item">
+					<span class="overview-icon icon-orange" aria-hidden="true">◎</span>
+					<div><span class="overview-label">CORRECT ANSWERS</span><strong id="correct-total">0<small class="score-suffix"> / 0</small></strong><small>Every try helps you learn</small></div>
+				</div>
+				<div class="overview-divider" aria-hidden="true"></div>
+				<div class="overview-item subject-overview">
+					<span class="overview-icon icon-blue" aria-hidden="true">▤</span>
+					<div><span class="overview-label">SUBJECTS TO EXPLORE</span>					<strong id="subject-total">11</strong><small>One step at a time</small></div>
+				</div>
+				<div class="overview-decoration" aria-hidden="true">✳</div>
+			</section>
+
+			<section class="practice-section" aria-labelledby="practice-title">
+				<div class="section-heading">
+					<div>
+						<p class="eyebrow section-eyebrow">PICK UP WHERE YOU ARE</p>
+						<h2 id="practice-title">Your practice set</h2>
+					</div>
+					<div class="practice-controls">
+						<label class="subject-select-wrap" for="subject-select">
+							<span class="select-label">SUBJECT</span>
+							<select id="subject-select" aria-label="Choose a subject"></select>
+							<span class="select-chevron" aria-hidden="true">⌄</span>
+						</label>
+						<label class="compact-select-wrap" for="year-select">
+							<span>YEAR</span>
+							<select id="year-select" aria-label="Choose practice year">
+								<option value="2026">2026</option>
+								<option value="2025">2025</option>
+								<option value="2024">2024</option>
+								<option value="2023">2023</option>
+								<option value="2022">2022</option>
+							</select>
+						</label>
+						<label class="compact-select-wrap" for="set-size-select">
+							<span>QUESTIONS</span>
+							<select id="set-size-select" aria-label="Choose set length">
+								<option value="20">20</option>
+								<option value="40">40</option>
+								<option value="60" selected>60</option>
+							</select>
+						</label>
+						<label class="compact-select-wrap" for="timer-select">
+							<span>TIME</span>
+							<select id="timer-select" aria-label="Choose timer">
+								<option value="0">Off</option>
+								<option value="900">15 min</option>
+								<option value="1800" selected>30 min</option>
+								<option value="3600">60 min</option>
+							</select>
+						</label>
+					</div>
+				</div>
+				<p class="year-note" id="year-note">2026 revision practice — this app uses original practice questions and lesson-based variations, not official BECE past papers.</p>
+
+				<div class="quiz-layout">
+					<article class="question-panel" aria-live="polite">
+						<div class="question-topline">
+							<span class="question-subject" id="question-subject">Biology</span>
+							<span class="question-number" id="question-number">QUESTION 01 <i></i> 60</span>
+						</div>
+						<div class="exam-status-row">
+							<span id="practice-year-badge">2026 practice</span>
+							<span class="exam-timer" id="exam-timer" hidden>30:00</span>
+						</div>
+						<div class="question-progress" aria-hidden="true"><span id="question-progress"></span></div>
+						<p class="answer-prompt">Choose an option first. The answer and solution appear after you check it.</p>
+						<h3 class="question-text" id="question-text"></h3>
+						<div class="answer-list" id="answer-list" role="group" aria-label="Answer choices"></div>
+						<section class="mistake-review" id="mistake-review" aria-label="Review missed questions" hidden>
+							<h4>Questions to review</h4>
+							<div id="mistake-list"></div>
+						</section>
+						<div class="feedback" id="feedback" role="status" hidden></div>
+						<div class="question-actions">
+							<span class="keyboard-hint"><kbd>1–4</kbd> to choose</span>
+							<button class="primary-button" id="check-button" type="button" disabled>Check answer <span aria-hidden="true">↗</span></button>
+							<button class="primary-button next-button" id="next-button" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+						</div>
+					</article>
+
+					<aside class="session-panel" aria-label="Session information">
+						<div class="session-top">
+							<div class="session-symbol" aria-hidden="true">✳</div>
+							<span class="session-tag">TODAY'S FOCUS</span>
+							<h3 id="session-subject">Biology</h3>
+							<p>Take your time. Read each question carefully before choosing.</p>
+						</div>
+						<div class="session-stats">
+							<div><span>SET LENGTH</span><strong id="set-length">60 questions</strong></div>
+							<div><span>YOUR SCORE</span><strong id="session-score">0 / 0</strong></div>
+							<div><span>BEST SCORE</span><strong id="best-score">—</strong></div>
+						</div>
+						<button class="shuffle-button" id="shuffle-button" type="button"><span aria-hidden="true">⤨</span> Shuffle questions</button>
+						<button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">⟳</span> Start this set again</button>
+					</aside>
+				</div>
+
+				<section class="lessons-section" aria-labelledby="lessons-title">
+					<div class="section-heading lesson-heading">
+						<div>
+							<p class="eyebrow section-eyebrow">LEARN, PRACTISE, REVIEW</p>
+							<h2 id="lessons-title">Lessons &amp; classwork</h2>
+						</div>
+						<span class="lesson-subject-label" id="lesson-subject-label">Biology</span>
+					</div>
+					<label class="topic-search-wrap" for="topic-search">
+						<span aria-hidden="true">⌕</span>
+						<input id="topic-search" type="search" placeholder="Search topics in this subject" autocomplete="off">
+						<button id="clear-topic-search" type="button" aria-label="Clear topic search" hidden>Clear</button>
+					</label>
+					<p class="topic-search-status" id="topic-search-status" aria-live="polite"></p>
+					<p class="lessons-intro">Open a topic for its full study guide and three diagrams. Search lesson meanings across every subject, then try the classwork and review the guided solution.</p>
+					<section class="dictionary-panel" aria-labelledby="dictionary-title">
+						<div>
+							<p class="eyebrow section-eyebrow">WORDS FROM EVERY SUBJECT</p>
+							<h3 id="dictionary-title">All-subject dictionary</h3>
+							<p>Search all lesson topics, or look up almost any English word online. Each online meaning includes a visual word-to-meaning diagram; an internet connection is needed for words outside the lessons.</p>
+						</div>
+						<label class="dictionary-search-wrap" for="dictionary-search">
+							<span aria-hidden="true">⌕</span>
+							<input id="dictionary-search" type="search" aria-label="Look up any English word in the lesson glossary and online dictionary" placeholder="Look up any English word, e.g. photosynthesis" autocomplete="off">
+						</label>
+						<div class="dictionary-results" id="dictionary-results" aria-live="polite"></div>
+					</section>
+					<div class="lesson-list" id="lesson-list"></div>
+					<p class="syllabus-note">This app provides curated JSS 3/BECE revision topics as a study guide, not an official or exhaustive syllabus. NERDC groups learning differently: for example, Biology, Chemistry and Physics themes sit within Basic Science and Technology, while history-related learning is included in Religion and National Values. Topic order and examination coverage can vary, so confirm your class scheme with your school and consult the <a href="https://nerdc.gov.ng/content_manager/new_curriculum_home.html" target="_blank" rel="noopener noreferrer">official NERDC curriculum</a> and <a href="https://nerdc.org.ng/CurriculumStructure.aspx" target="_blank" rel="noopener noreferrer">national curriculum structure</a>.</p>
+				</section>
+			</section>
+
+			<footer class="page-footer">
+				<span>JSS 3 topic lessons and practice questions</span>
+				<span class="footer-note"><span aria-hidden="true">✳</span> Small steps add up.</span>
+			</footer>
+		</main>
+	</div>
+</body>
+</html>
